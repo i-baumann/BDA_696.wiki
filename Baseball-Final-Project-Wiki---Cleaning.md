@@ -33,6 +33,39 @@ Nearly all of my features will be rolling averages of team or individual statist
 
 In total, the final table includes around 230 features. I won't list them all here, but will highlight some of the custom features I created before detailing some of the features I use straight from the data without calculation (aside from creating rolling averages of them).
 
+As mentioned above, nearly all features have a 30-day and 100-day rolling average version. Most features are team-level, with the exception of pitching statistics and cleanup hitter statistics. For pitching features, identical versions of each feature are calculated for the [starting pitcher](https://en.wikipedia.org/wiki/Starting_pitcher) and the [bullpen](https://en.wikipedia.org/wiki/Relief_pitcher) in general.
+
+For most performance features, I calculate the home team and away version of each. I then take the difference between the two (home minus away) for the final table (with the exception of features that should stay specific to the game, such as ballpark factor).
+
 ### Custom features
 
-* [Pythagorean expectation](https://en.wikipedia.org/wiki/Pythagorean_expectation): a sabermetric stat that is an expectation of games won given how many runs a team scored vs. how many runs they allowed
+* **[Pythagorean expectation](https://en.wikipedia.org/wiki/Pythagorean_expectation)**: a sabermetric stat that is an expectation of games won given how many runs a team scored vs. how many runs they allowed
+
+* **[Ballpark factor](https://en.wikipedia.org/wiki/Batting_park_factor)**: measures how much a home stadium is an advantage for the home team based on the home team's total runs (runs and runs allowed) at home vs. total runs when playing away. Also helps measure how hitter-friendly or pitcher-friendly a park is. This feature is only calculated as a 100 day average since ballpark advantages are likely to be pretty static.
+
+* **[Time zones](https://noahveltman.com/mlbschedule/)**
+
+* **Month, day of week, time of game**: I create time of day categories for if the game is early, in the afternoon, evening, or at night. I also create a fixed effect for differences in time zones between teams.
+
+* **Rest time**: how many rest hours each time has had from their previous game. I use the start times in each game and calculate the difference, in hours, from the start of their previous game and then adjust for time zone differences and subtract [three hours](https://www.espn.com/mlb/story/_/id/27733430/average-9-inning-mlb-game-record-30535) to account for the previous game. I also calculate an extra-innings-adjusted version of the feature that adds 20 minutes for each inning over 9 innings played in the previous game.
+
+* **Cleanup hitter stats**: using the `inning` table, I identify the cleanup hitter for each team in each game. Then using the `scores` field in that table, I calculate the rate at which they score runners on plate appearances. I also calculate batting averages for the cleanup hitter.
+
+* **Home/away ratio**: I calculate a 2-week ratio of home games played to away games played. In the long run, teams play roughly as many home games as they do away games. But in the short run, teams may play two away series in a row. If there's an advantage to playing at home, this feature would theoretically capture some of it.
+
+### Sabermetric features
+
+* [Runs](https://en.wikipedia.org/wiki/Run_(baseball)) ([hits](https://en.wikipedia.org/wiki/Hit_(baseball))) / runs allowed (hits allowed)
+* 
+
+### Features from the data
+
+* [Plate appearances](https://en.wikipedia.org/wiki/Plate_appearance)
+* [At-bats](https://en.wikipedia.org/wiki/At_bat)
+* Average bases (the average number of bases on a scoring play) per game
+* Average stolen base attempts caught per game (for team/against pitcher)
+* Average stolen bases per game (for team/against pitcher)
+* [Bunts](https://en.wikipedia.org/wiki/Bunt_(baseball)) resulting in groundouts and pop-outs
+* [Double plays](https://en.wikipedia.org/wiki/Double_play) and [triple plays](https://en.wikipedia.org/wiki/Triple_play)
+* [Hit by pitches](https://en.wikipedia.org/wiki/Hit_by_pitch) (for team/pitcher)
+* [Intentional walks](https://en.wikipedia.org/wiki/Intentional_base_on_balls)
