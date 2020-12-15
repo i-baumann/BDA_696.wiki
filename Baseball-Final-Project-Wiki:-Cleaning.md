@@ -99,4 +99,4 @@ For most performance features, I calculate the home team and away version of eac
 * [Groundouts](https://en.wikipedia.org/wiki/Ground_out_(baseball)), [popouts](http://m.mlb.com/glossary/standard-stats/flyout), [lineouts](https://en.wikipedia.org/wiki/Glossary_of_baseball_(L)#line_drive), and [flyouts](http://m.mlb.com/glossary/standard-stats/flyout) (pitching)
 * Fielding [errors](https://en.wikipedia.org/wiki/Error_(baseball))
 
-### Next: [examining fearures](https://github.com/my-cabbages/BDA_696/wiki/Baseball-Final-Project-Wiki:-Examining-Features)
+### Next: [examining features](https://github.com/my-cabbages/BDA_696/wiki/Baseball-Final-Project-Wiki:-Examining-Features)
