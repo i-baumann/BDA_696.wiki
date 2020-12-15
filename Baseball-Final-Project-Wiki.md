@@ -10,3 +10,11 @@ Generally, my project involves three steps:
 3. [Modeling](https://github.com/my-cabbages/BDA_696/wiki/Baseball-Final-Project-Wiki:-Modeling)
 
 See the pages above for each step to explore the project.
+
+## Details
+
+The entire project is wrapped into two Docker containers, one for SQL and one for Python. The Python container acts as the managing container and handles all data management and commands.
+
+The Python container installs all required libraries in `requirements.txt` and then `curl`s the data. Once the SQL container is spun up, it creates the baseball database and loads it in, then passes the main SQL script, `boxscore_2.sql`, to the SQL container. This script cleans the data and creates all the features, putting them all into one final table.
+
+The Python container then runs the main Python scripts that analyze the features and create the final model. `brute_force.py`
