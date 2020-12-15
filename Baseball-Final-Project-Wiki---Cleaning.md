@@ -53,19 +53,48 @@ For most performance features, I calculate the home team and away version of eac
 
 * **Home/away ratio**: I calculate a 2-week ratio of home games played to away games played. In the long run, teams play roughly as many home games as they do away games. But in the short run, teams may play two away series in a row. If there's an advantage to playing at home, this feature would theoretically capture some of it.
 
-### Sabermetric features
+* **Unearned runs**: I wasn't able to calculate [earned runs](https://en.wikipedia.org/wiki/Earned_run) from the `inning` table, but used errors in the `desc` column of that table to calculate runs scored on errors. While this isn't a substitute for earned run statistics, I include in to hopefully capture one aspect of (lack of) pitcher quality. I calculate both total unearned runs and unearned run average (as opposed to [earned run average](https://en.wikipedia.org/wiki/Earned_run_average)).
+
+### [Sabermetric](https://en.wikipedia.org/wiki/Sabermetrics) features
 
 * [Runs](https://en.wikipedia.org/wiki/Run_(baseball)) ([hits](https://en.wikipedia.org/wiki/Hit_(baseball))) / runs allowed (hits allowed)
-* 
+* Team [batting average](https://en.wikipedia.org/wiki/Batting_average_(baseball))
+* [BABIP](https://en.wikipedia.org/wiki/Batting_average_on_balls_in_play) (hitting and pitching)
+* [On-base percentage](https://en.wikipedia.org/wiki/On-base_percentage)
+* [Total bases](https://en.wikipedia.org/wiki/Total_bases)
+* [Plate appearances per strikeout](https://en.wikipedia.org/wiki/Plate_appearances_per_strikeout)
+* [Isolated power](https://en.wikipedia.org/wiki/Isolated_Power)
+* [Slugging percentage](https://en.wikipedia.org/wiki/Slugging_percentage)
+* [Walks](https://en.wikipedia.org/wiki/Base_on_balls) per [at-bat](https://en.wikipedia.org/wiki/At_bat) (hitting and pitching)
+* Hits per at-bat
+* [Intentional walks](https://en.wikipedia.org/wiki/Intentional_base_on_balls) per at-bat
+* [Home runs](https://en.wikipedia.org/wiki/Home_run) per at-bat
+* [Runs created](https://en.wikipedia.org/wiki/Runs_created)
+* [Base runs](https://en.wikipedia.org/wiki/Base_runs)
+* [Gross production average](https://en.wikipedia.org/wiki/Gross_production_average)
+* [Innings pitched](https://en.wikipedia.org/wiki/Innings_pitched)
+* Mean pitches per game
+* [Strikeout rate](http://m.mlb.com/glossary/advanced-stats/strikeout-rate)
+* [Strikeouts per nine innings](http://m.mlb.com/glossary/advanced-stats/strikeouts-per-nine-innings)
+* [Walk rate](http://m.mlb.com/glossary/advanced-stats/walk-rate)
+* [Walks per nine innings](http://m.mlb.com/glossary/advanced-stats/walks-per-nine-innings)
+* [WHIP](https://en.wikipedia.org/wiki/Walks_plus_hits_per_inning_pitched)
+* [Power finesse ratio](https://en.wikipedia.org/wiki/Power_finesse_ratio)
 
 ### Features from the data
 
-* [Plate appearances](https://en.wikipedia.org/wiki/Plate_appearance)
-* [At-bats](https://en.wikipedia.org/wiki/At_bat)
+* [Plate appearances](https://en.wikipedia.org/wiki/Plate_appearance) (hitting and pitching)
+* [At-bats](https://en.wikipedia.org/wiki/At_bat) (hitting and pitching)
 * Average bases (the average number of bases on a scoring play) per game
 * Average stolen base attempts caught per game (for team/against pitcher)
 * Average stolen bases per game (for team/against pitcher)
+* Hits (hitting and pitching)
 * [Bunts](https://en.wikipedia.org/wiki/Bunt_(baseball)) resulting in groundouts and pop-outs
 * [Double plays](https://en.wikipedia.org/wiki/Double_play) and [triple plays](https://en.wikipedia.org/wiki/Triple_play)
 * [Hit by pitches](https://en.wikipedia.org/wiki/Hit_by_pitch) (for team/pitcher)
 * [Intentional walks](https://en.wikipedia.org/wiki/Intentional_base_on_balls)
+* [Strikeouts](https://en.wikipedia.org/wiki/Strikeout) (hitting and pitching)
+* [Sacrifice](https://www.baseball-reference.com/bullpen/Sacrifice_hit) bunts and fly balls (hitting and pitching)
+* Singles, doubles, triples, home runs, and walks (hitting and pitching)
+* [Groundouts](https://en.wikipedia.org/wiki/Ground_out_(baseball)), [popouts](http://m.mlb.com/glossary/standard-stats/flyout), [lineouts](https://en.wikipedia.org/wiki/Glossary_of_baseball_(L)#line_drive), and [flyouts](http://m.mlb.com/glossary/standard-stats/flyout) (pitching)
+* Fielding [errors](https://en.wikipedia.org/wiki/Error_(baseball))
