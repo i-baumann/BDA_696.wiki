@@ -1,5 +1,7 @@
 # Cleaning the data
 
+![](https://sportsfieldmanagementonline.com/wp-content/uploads/2016/04/ommen-4.jpg)
+
 This page details the data cleaning and feature creation I did in the first part of the project. See `boxscore_2.sql` in this repo for the script itself. I use [MySQL 8.0.16](https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-16.html) to clean the data and create features.
 
 ## The data
