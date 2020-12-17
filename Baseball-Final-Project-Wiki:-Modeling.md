@@ -15,11 +15,13 @@ For each group I use a [random forest](https://scikit-learn.org/stable/modules/g
 I also used [XGBoost](https://xgboost.ai/) for the second and third groups. Based on the performance of everything else in the first model I decided it wouldn't be worth the time and effort to implement XGBoost and tune it in the first group.
 
 
-## Concerns with test data leakage
+## Splitting the data and concerns with test data leakage
 
 During initial modeling I was an idiot and replaced missing values with variable medians from the entire dataset. I was also doing typical random train/test splits with [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html), which is probably not appropriate for these data.
 
 All final modeling scripts split the data before filling missing values in the train/test subsets independently. In `pca_models.py` and `non-pca_models.py` I use a simple custom splitting strategy, where I simply split off the first 70% of the predictor and response dataframes as the training sets, leaving the remaining 30% for testing. `non-pca_models.py` uses [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with three folds. This essentially does the same thing as the simple custom method, but with random splits in a [K-fold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.KFold.html#sklearn.model_selection.KFold) variation. I use three folds, with results being qualitatively if not quantitatively similar to results from the simple custom method.
+
+In all cases, data are L2 [normalized](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.normalize.html) after splitting.
 
 ## Principal component analysis
 
