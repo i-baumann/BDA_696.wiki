@@ -10,14 +10,16 @@ I run the same models in three different groups based on variable selection and 
 2. A group with a simple train/test split with hand-picked variables
 3. A group 3-fold time series train/test split with hand-picked variables.
 
-For each group I use a [random forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) model, a basic [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) model, [SVM](https://scikit-learn.org/stable/modules/svm.html), [k-nearest neighbors](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html) with 3 neighbors, [decision tree classification](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html), [linear discriminant analysis](https://scikit-learn.org/stable/modules/generated/sklearn.discriminant_analysis.LinearDiscriminantAnalysis.html), and [XGBoost](https://xgboost.ai/).
+For each group I use a [random forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) model, a basic [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) model, [SVM](https://scikit-learn.org/stable/modules/svm.html), [k-nearest neighbors](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html) with 3 neighbors, [decision tree classification](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html), [linear discriminant analysis](https://scikit-learn.org/stable/modules/generated/sklearn.discriminant_analysis.LinearDiscriminantAnalysis.html). 
+
+I also used [XGBoost](https://xgboost.ai/) for the second and third groups. Based on the performance of everything else in the first model I decided it wouldn't be worth the time and effort to implement XGBoost and tune it in the first group.
 
 
 ## Concerns with test data leakage
 
 During initial modeling I was an idiot and replaced missing values with variable medians from the entire dataset. I was also doing typical random train/test splits with [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html), which is probably not appropriate for these data.
 
-All final modeling scripts split the data before filling missing values in the train/test subsets independently. In `pca_models.py` and `non-pca_models.py` I use a simple custom splitting strategy, where I simply split off the first 70% of the predictor and response dataframes as the training sets, leaving the remaining 30% for testing. `non-pca_models.py` uses [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with 3 folds. This essentially does the same thing as the simple custom method, but with random splits in a [K-fold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.KFold.html#sklearn.model_selection.KFold) variation. I use three folds, with results being qualitatively if not quantitatively similar to results from the simple custom method.
+All final modeling scripts split the data before filling missing values in the train/test subsets independently. In `pca_models.py` and `non-pca_models.py` I use a simple custom splitting strategy, where I simply split off the first 70% of the predictor and response dataframes as the training sets, leaving the remaining 30% for testing. `non-pca_models.py` uses [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with three folds. This essentially does the same thing as the simple custom method, but with random splits in a [K-fold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.KFold.html#sklearn.model_selection.KFold) variation. I use three folds, with results being qualitatively if not quantitatively similar to results from the simple custom method.
 
 ## Principal component analysis
 
@@ -28,3 +30,19 @@ I arbitrarily use 90% variance explained as a cutoff for selecting principal com
 Only three variables (`diff_start_tot_pitches_30`, `diff_pen_tot_pitches_100`, and `temperature`) contribute significantly to the top four principal components. `wind` somewhat (but pretty minimally) contributes to the fourth component, so I add it in for good measure.
 
 Perhaps unsurprisingly given the number and types of variables, the models using the PCA-selected variables are pretty terrible. MORE HERE
+
+## Simple test/train split with hand-picked variables
+
+In the hackiest result of the entire project, I found that running a simple linear regression of all features did the best job of picking variables for the final model. Turns out Gauss was a pretty smart guy. In what I would call a Not Very Reproducible Process, I simply picked the variables that had significant p-values (for alpha = 0.05) and then selectively added other features that ranked highly in difference with mean of response based on how they contributed to the linear model's MSE and the ML models' accuracy scores. I can't really document my decision process for all this since most of it happened between the hours of 12 AM and 2 AM on any given day in mid December, but you can see the final variables in `non-pca_models.py` and `non-pca_models_time.py`. Interestingly, very few of the creative features made the cut. Most of the final features that performed relatively well are sabermetric statistics or game averages.
+
+### General results
+
+RESULTS HERE?
+
+In general, the F1 score tops out around .72. SVM performed the best with the random forest, linear discriminant analysis, and logistic models coming in a close second at .71. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
+
+### XGBoost
+
+Without any tuning, XGBoost performed as well as the random forest model. I spent a day tuning it and was able to get it just on par with SVM. While I only spent a day tuning - so I'm sure XGBoost could be tuned to do a bit better - it really seemed to be topping out around .72.
+
+To tune, I used [randomized searching](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html) to get the final parameters for the XGBoost model. This was a highly me-tinkering-with-things-and-praying-I-wasn't-finding-local-max's process, so I simply passed the final parameters to the model and commented out the randomized grid searching lines in the final script since there's no further need to run it locally. Generally, though, I started with a relatively wide net for the parameters and manually narrowed down over successive runs.
