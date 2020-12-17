@@ -52,3 +52,7 @@ Without any tuning, XGBoost performed as well as the random forest model. I spen
 To tune, I used [randomized searching](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html) to get the final parameters for the XGBoost model. This was a highly me-tinkering-with-things-and-praying-I-wasn't-finding-local-max's process, so I simply passed the final parameters to the model and commented out the randomized grid searching lines in the final script since there's no further need to run it locally. Generally, though, I started with a relatively wide net for the parameters and manually narrowed down over successive runs.
 
 After tuning, XGBoost achieved an F1 score of .73, on par with SVM. For at least this project, it doesn't seem worth it to go through the effort of tuning since SVM did just as well.
+
+## Time series train/test split with hand-picked variables
+
+In this group, I use the same features but split the data using [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with three folds.
