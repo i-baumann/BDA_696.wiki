@@ -31,7 +31,9 @@ I arbitrarily use 90% variance explained as a cutoff for selecting principal com
 
 Only three variables (`diff_start_tot_pitches_30`, `diff_pen_tot_pitches_100`, and `temperature`) contribute significantly to the top four principal components. `wind` somewhat (but pretty minimally) contributes to the fourth component, so I add it in for good measure.
 
-Perhaps unsurprisingly given the number and types of variables, the models using the PCA-selected variables are pretty terrible. MORE HERE
+Perhaps unsurprisingly given the number and types of variables, the models using the PCA-selected variables are pretty terrible. 
+
+[HTML TABLE HERE]
 
 ## Simple test/train split with hand-picked variables
 
