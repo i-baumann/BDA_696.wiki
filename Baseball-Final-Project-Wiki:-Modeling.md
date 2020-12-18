@@ -173,7 +173,7 @@ Not many of the features had joint relationships as evidenced by the brute-force
   </tbody>
 </table>
 
-In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in a close second at around .72. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
+In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in close seconds.. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
 
 ### XGBoost
 
