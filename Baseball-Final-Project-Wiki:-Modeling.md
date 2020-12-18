@@ -99,83 +99,48 @@ Perhaps unsurprisingly given the number and types of variables, the models using
 
 ## Simple test/train split with hand-picked variables
 
-In the hackiest result of the entire project, I found that running a simple linear regression (and logit) of all features did the best job of picking variables for the final model to start with. Turns out Gauss was a pretty smart guy. In what I would call a Not Very Reproducible Process, I simply picked the variables that had significant p-values (for alpha = 0.05) and then selectively added other features that ranked highly in difference with mean of response based on how they contributed to the linear model's MSE and the ML models' accuracy scores while keeping an eye out for strong correlations between features. I can't really document my decision process for all this since most of it happened between the hours of 12 AM and 2 AM on any given day in mid December, but you can see the final variables in `non-pca_models.py` and `non-pca_models_time.py`. Interestingly, very few of the creative features made the cut. Most of the final features that performed relatively well are sabermetric statistics or game averages.
+In the hackiest result of the entire project, I found that running a simple linear regression (and logit) of all features did the best job of picking variables for the final model to start with. Turns out Gauss was a pretty smart guy. In what I would call a Not Very Reproducible Process, I simply picked the variables that had significant p-values (for alpha = 0.05) and then selectively added other features that ranked highly in difference with mean of response based on how they contributed to the linear model's MSE and the ML models' accuracy scores while keeping an eye out for strong correlations between features. Interestingly, very few of the creative features made the cut. Most of the final features that performed relatively well are sabermetric statistics or game averages.
 
-Not many of the features had joint relationships as evidenced by the brute-force difference with mean of response (DMR) plots, and many of them that did were individually ranked highly in terms of DMR. I ended up combining only six features into three variables, since performance diminished quickly going down the list of feature pairs ranked by joint DMR.
+Not many of the features had joint relationships as evidenced by the brute-force difference with mean of response (DMR) plots, and many of them that did were already individually ranked highly in terms of DMR. I ended up combining only six features into three variables, since performance diminished quickly going down the list of feature pairs ranked by joint DMR.
+
+Final features:
+* `diff_bat_babip_100`
+* `diff_start_groundouts_100`
+* `diff_start_lineouts_100`
+* `diff_start_flyouts_100`
+* `diff_pen_rest_days`
+* `diff_pen_k_30`
+* `diff_pen_popouts_100`
+* `diff_bat_sac_fly_30`
+* `diff_bat_caught_30`
+* `diff_bat_sac_bunt_100`
+* `diff_start_k_per_9_30`
+* `diff_bat_hr_per_pa_30`
+* `diff_pen_mean_pitches_100`
+* `diff_pen_sac_fly_100`
+* `diff_pen_pfr_30`
+* `diff_start_k_walk_ratio_30`
+* `diff_bat_sac_fly_100`
+* `diff_bat_sac_bunt_30`
+* `diff_pen_sac_fly_100`
+* `diff_pen_rest_days`
+* `diff_def_dp_100`
+* `diff_start_innings_pitched_100`
+* `diff_bat_hr_per_ab_100`
+* `overcast`
+* `diff_def_field_err_30`
+* `gametime`
+* `bat_steals_x_bat_k` (`diff_bat_steals_100` + `diff_bat_k_100`)
+* `start_k_x_start_groundouts` (`diff_start_k_100` + `diff_start_groundouts_100`)
+* `start_k_x_bat_sac_bunt` (`diff_start_k_100` + `diff_bat_sac_bunt_100`)
 
 ### General results
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Brier Score</th>
-      <th>Precision</th>
-      <th>Recall</th>
-      <th>F1</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Random Forest</th>
-      <td>0.282468</td>
-      <td>0.717924</td>
-      <td>0.717532</td>
-      <td>0.716616</td>
-    </tr>
-    <tr>
-      <th>Logistic</th>
-      <td>0.273227</td>
-      <td>0.726952</td>
-      <td>0.726773</td>
-      <td>0.726115</td>
-    </tr>
-    <tr>
-      <th>SVM</th>
-      <td>0.269481</td>
-      <td>0.730647</td>
-      <td>0.730519</td>
-      <td>0.729934</td>
-    </tr>
-    <tr>
-      <th>KNN</th>
-      <td>0.323427</td>
-      <td>0.676428</td>
-      <td>0.676573</td>
-      <td>0.675750</td>
-    </tr>
-    <tr>
-      <th>Decision Trees</th>
-      <td>0.370130</td>
-      <td>0.629543</td>
-      <td>0.629870</td>
-      <td>0.629600</td>
-    </tr>
-    <tr>
-      <th>LDA</th>
-      <td>0.276973</td>
-      <td>0.723241</td>
-      <td>0.723027</td>
-      <td>0.722307</td>
-    </tr>
-    <tr>
-      <th>XGBoost</th>
-      <td>0.268731</td>
-      <td>0.731576</td>
-      <td>0.731269</td>
-      <td>0.730547</td>
-    </tr>
-    <tr>
-      <th>Gaussian Naive Bayes</th>
-      <td>0.309690</td>
-      <td>0.690076</td>
-      <td>0.690310</td>
-      <td>0.689993</td>
-    </tr>
-  </tbody>
-</table>
+[RESULTS TABLE]
 
-In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in close seconds.. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
+[ROC CURVES]
+
+In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in close seconds. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
 
 ### XGBoost
 
@@ -189,7 +154,13 @@ For at least this project, it doesn't seem worth it to go through the effort of 
 
 ## Time series train/test split with hand-picked variables
 
-In this group, I use the same features but split the data using [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with three folds.
+In this group, I use the same features but split the data using [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with five splits.
+
+[SPLITS FIGURE]
+
+[RESULTS TABLE]
+
+[ROC CURVES]
 
 ## What I Didn't Do/Would Like To Do
 
