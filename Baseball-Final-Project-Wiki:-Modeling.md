@@ -56,3 +56,7 @@ After tuning, XGBoost achieved an F1 score of .73, on par with SVM. For at least
 ## Time series train/test split with hand-picked variables
 
 In this group, I use the same features but split the data using [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with three folds.
+
+## What I Didn't Do/Would Like To Do
+
+Probability calibration seems like an obvious next step. This wouldn't be difficult to implement, but I wanted to at least try out the basics before going down that road.
