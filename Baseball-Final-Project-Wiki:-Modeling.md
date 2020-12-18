@@ -103,9 +103,77 @@ Not many of the features had joint relationships as evidenced by the brute-force
 
 ### General results
 
-RESULTS HERE?
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Brier Score</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Random Forest</th>
+      <td>0.282468</td>
+      <td>0.717924</td>
+      <td>0.717532</td>
+      <td>0.716616</td>
+    </tr>
+    <tr>
+      <th>Logistic</th>
+      <td>0.273227</td>
+      <td>0.726952</td>
+      <td>0.726773</td>
+      <td>0.726115</td>
+    </tr>
+    <tr>
+      <th>SVM</th>
+      <td>0.269481</td>
+      <td>0.730647</td>
+      <td>0.730519</td>
+      <td>0.729934</td>
+    </tr>
+    <tr>
+      <th>KNN</th>
+      <td>0.323427</td>
+      <td>0.676428</td>
+      <td>0.676573</td>
+      <td>0.675750</td>
+    </tr>
+    <tr>
+      <th>Decision Trees</th>
+      <td>0.370130</td>
+      <td>0.629543</td>
+      <td>0.629870</td>
+      <td>0.629600</td>
+    </tr>
+    <tr>
+      <th>LDA</th>
+      <td>0.276973</td>
+      <td>0.723241</td>
+      <td>0.723027</td>
+      <td>0.722307</td>
+    </tr>
+    <tr>
+      <th>XGBoost</th>
+      <td>0.268731</td>
+      <td>0.731576</td>
+      <td>0.731269</td>
+      <td>0.730547</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes</th>
+      <td>0.309690</td>
+      <td>0.690076</td>
+      <td>0.690310</td>
+      <td>0.689993</td>
+    </tr>
+  </tbody>
+</table>
 
-In general, the F1 score tops out around .73. SVM performed the best with the random forest, linear discriminant analysis, and logistic models coming in a close second at .72. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
+In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in a close second at around .72. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
 
 ### XGBoost
 
@@ -113,7 +181,9 @@ Without any tuning, XGBoost performed as well as the random forest model. I spen
 
 To tune, I used [randomized searching](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html) to get the final parameters for the XGBoost model. This was a highly me-tinkering-with-things-and-praying-I-wasn't-finding-local-max's process, so I simply passed the final parameters to the model and commented out the randomized grid searching lines in the final script since there's no further need to run it locally. Generally, though, I started with a relatively wide net for the parameters and manually narrowed down over successive runs.
 
-After tuning, XGBoost achieved an F1 score of .73, on par with SVM. For at least this project, it doesn't seem worth it to go through the effort of tuning since SVM did just as well.
+After tuning, XGBoost achieved an F1 score of .73, just slightly higher than SVM. For at least this project, it doesn't seem worth it to go through the effort of tuning since SVM did just as well.
+
+**To be clear, I only tuned XGBoost. All other models just use default parameters for the most part.**
 
 ## Time series train/test split with hand-picked variables
 
