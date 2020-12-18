@@ -14,7 +14,6 @@ For each group I use a [random forest](https://scikit-learn.org/stable/modules/g
 
 I also used [XGBoost](https://xgboost.ai/) for the second and third groups. Based on the performance of everything else in the first model I decided it wouldn't be worth the time and effort to implement XGBoost and tune it in the first group.
 
-
 ## Splitting the data and concerns with test data leakage
 
 During initial modeling I was an idiot and replaced missing values with variable medians from the entire dataset. I was also doing typical random train/test splits with [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html), which is probably not appropriate for these data.
@@ -33,7 +32,68 @@ Only three variables (`diff_start_tot_pitches_30`, `diff_pen_tot_pitches_100`, a
 
 Perhaps unsurprisingly given the number and types of variables, the models using the PCA-selected variables are pretty terrible. 
 
-[HTML TABLE HERE]
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Brier Score</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Random Forest</th>
+      <td>0.486763</td>
+      <td>0.510151</td>
+      <td>0.513237</td>
+      <td>0.508509</td>
+    </tr>
+    <tr>
+      <th>Logistic</th>
+      <td>0.478521</td>
+      <td>0.511331</td>
+      <td>0.521479</td>
+      <td>0.367439</td>
+    </tr>
+    <tr>
+      <th>SVM</th>
+      <td>0.478272</td>
+      <td>0.750529</td>
+      <td>0.521728</td>
+      <td>0.358026</td>
+    </tr>
+    <tr>
+      <th>KNN</th>
+      <td>0.497752</td>
+      <td>0.500429</td>
+      <td>0.502248</td>
+      <td>0.500445</td>
+    </tr>
+    <tr>
+      <th>Decision Trees</th>
+      <td>0.500250</td>
+      <td>0.499070</td>
+      <td>0.499750</td>
+      <td>0.499287</td>
+    </tr>
+    <tr>
+      <th>LDA</th>
+      <td>0.478022</td>
+      <td>0.520347</td>
+      <td>0.521978</td>
+      <td>0.369776</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes</th>
+      <td>0.484266</td>
+      <td>0.493737</td>
+      <td>0.515734</td>
+      <td>0.410940</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Simple test/train split with hand-picked variables
 
