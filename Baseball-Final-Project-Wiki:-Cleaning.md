@@ -31,6 +31,8 @@ At the end of the script, the plan is to have a single table of features with on
 
 Nearly all of my features will be rolling averages of team or individual statistics. Because [a baseball team's performance can change quickly](https://www.mlb.com/news/worst-to-first-mlb-teams-c212138822), I create 30-day and 100-day versions of almost all of the rolling average features. Rather than using the self-join method in SQL to create rolling averages I use [window functions](https://dev.mysql.com/doc/refman/8.0/en/window-functions-usage.html) with `PARTITION BY`. To my knowledge, MariaDB can't do this, which is why I use MySQL instead. For shorter queries, this method is significantly faster than self-joining, although this advantage diminishes as queries get larger.
 
+Predicting home wins is kind of boring, so I do 30 and 100 day averages because I'm interesting in seeing if shorter- or longer-term performance matters more in predicting wins (*spoiler alert*: it doesn't really matter).
+
 ## Feature creation
 
 In total, the final table includes around 230 features. I won't list them all here, but will highlight some of the custom features I created before detailing some of the features I use straight from the data without calculation (aside from creating rolling averages of them).
