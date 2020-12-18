@@ -1,5 +1,7 @@
 # Modeling
 
+![](https://metsmerizedonline.com/wp-content/uploads/2012/12/simpsons-sabermetrics.jpg)
+
 ## Strategy
 
 I use principal component analysis, some manual variable selection, and different train/test splits and a cross validation technique to select variables for the final models.
