@@ -17,4 +17,4 @@ The entire project is wrapped into two Docker containers, one for SQL and one fo
 
 The Python container installs all required libraries in `requirements.txt` and then `curl`s the data. Once the SQL container is spun up, it creates the baseball database and loads it in, then passes the main SQL script, `boxscore_2.sql`, to the SQL container. This script cleans the data and creates all the features, putting them all into one final table.
 
-The Python container then runs the main Python scripts that analyze the features and create the final model. `brute_force.py`
+The Python container then runs the main Python scripts that analyze the features and create the final model. All one should need to do to replicate the project is clone the repo, navigate to the`baseball` directory, and then use `docker-compose up -d`.
