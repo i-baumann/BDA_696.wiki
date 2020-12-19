@@ -18,3 +18,12 @@ The entire project is wrapped into two Docker containers, one for SQL and one fo
 The Python container installs all required libraries in `requirements.txt` and then `curl`s the data. Once the SQL container is spun up, it creates the baseball database and loads it in, then passes the main SQL script, `boxscore_2.sql`, to the SQL container. This script cleans the data and creates all the features, putting them all into one final table.
 
 The Python container then runs the main Python scripts that analyze the features and create the final model. All one should need to do to replicate the project is clone the repo, navigate to the`baseball` directory, and then use `docker-compose up -d`.
+
+In the `baseball` directory, three folders will be created:
+* `db` houses the baseball database and is a volume of `/var/lib/sql` in the baseball_db container.
+* `brute_force_plots` houses all of the plots referenced by tables created during feature examination
+* `results` houses tables, plots, and figures for the final analyses as well as some pre-analyses:
+    * `pre-analysis` contains the main tables from the feature examination process
+    * `pca_models` contains the main results from the models using the features selected by principal component analysis
+    * `non-pca_models` contains the main results from models not using the PCA-selected variables
+    * `non-pca_models_time` contains the main results from models using the same features as in `non-pca_models` but with a different train/test split strategy
