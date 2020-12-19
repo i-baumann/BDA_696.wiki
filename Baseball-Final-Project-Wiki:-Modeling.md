@@ -231,7 +231,7 @@ Final features:
 
 In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in close seconds. K-nearest neighbor, the decision tree classifier, and Gaussian Naive Bayes were much further behind in the .60s.
 
-ROC curves for the top-performing models aren't too bad. The SVM and XGBoost curves, not surprisingly, look pretty similar and are a big improvement over the PCA models:
+ROC curves for the top-performing models aren't too bad. The SVM and XGBoost curves, not surprisingly, look pretty similar:
 
 <a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/svm_non-pca_roc.png" target="_blank"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_non-pca_roc.png" width=600></img></a>
 
