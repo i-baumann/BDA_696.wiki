@@ -4,6 +4,13 @@
 
 This page details the data cleaning and feature creation I did in the first part of the project. See `boxscore_2.sql` in this repo for the script itself. I use [MySQL 8.0.16](https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-16.html) to clean the data and create features.
 
+
+## Docker details
+
+As mentioned previously, this project makes use of a MySQL container (baseball_db) and a Python container (baseball_py) using the [python 3.8 slim](https://hub.docker.com/_/python) image.
+
+baseball_py downloads the data and creates the database in baseball_db, then runs `boxscore_2.sql` in baseball_db.
+
 ## The data
 
 The [raw data](https://teaching.mrsharky.com/data/baseball.sql.tar.gz) consists of several tables of game- and player-specific information for the 2007-2011 MLB seasons. Of particular interest are the `game`, `boxscore`, `team`, `team_batter_counts`, `pitching_counts`, and `inning` tables.
