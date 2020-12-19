@@ -12,9 +12,7 @@ I run the same models in three different groups based on variable selection and 
 2. A group with a simple train/test split with hand-picked variables
 3. A group 5-split time series train/test split with hand-picked variables.
 
-For each group I use a [random forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) model, a basic [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) model, [SVM](https://scikit-learn.org/stable/modules/svm.html), [k-nearest neighbors](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html) with 3 neighbors, [decision tree classification](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html), and [linear discriminant analysis](https://scikit-learn.org/stable/modules/generated/sklearn.discriminant_analysis.LinearDiscriminantAnalysis.html), and [Gaussian Naive Bayes](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.GaussianNB.html). 
-
-I also used [XGBoost](https://xgboost.ai/) for the second and third groups. Based on the performance of everything else in the first model I decided it wouldn't be worth the time and effort to implement XGBoost and tune it in the first group.
+For each group I use a [random forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) model, a basic [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) model, [SVM](https://scikit-learn.org/stable/modules/svm.html), [k-nearest neighbors](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html) with 3 neighbors, [decision tree classification](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html), and [linear discriminant analysis](https://scikit-learn.org/stable/modules/generated/sklearn.discriminant_analysis.LinearDiscriminantAnalysis.html), [XGBoost](https://xgboost.ai/), and [Gaussian Naive Bayes](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.GaussianNB.html). 
 
 ## Splitting the data and concerns with test data leakage
 
@@ -24,75 +22,29 @@ In all cases, data are L2 [normalized](https://scikit-learn.org/stable/modules/g
 
 ## Principal component analysis
 
-During the feature engineering process, `brute_force.py` performs a [PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) of continuous variables and outputs results of the top principal components that, cumulatively, explain < .99 of the variation in the training set produced by the 70% simple custom split detailed in the data leakage section as well as the variable composition of those components. The script produces `top_PCA.html`, which reports the top components and their explained variances, as well as `PCA_contributors.html`, which includes a color-coded table of the variable contributions to each component listed in the `top_PCA.html` report, recreated here:
+During the feature engineering process, `brute_force.py` performs a [PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) of continuous variables and outputs results of the top principal components that, cumulatively, explain < .99 of the variation in the training set produced by the 70% simple custom split detailed in the data leakage section as well as the variable composition of those components. The script produces `top_PCA.html`, which reports the top components and their explained variances, as well as `PCA_contributors.html`, which includes a color-coded table of the variable contributions to each component listed in the `top_PCA.html` report.
 
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Var of Prin. Comp.</th>
-      <th>Cum. Sum</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>0.520046</td>
-      <td>0.520046</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>0.269784</td>
-      <td>0.789830</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>0.072323</td>
-      <td>0.862153</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>0.062104</td>
-      <td>0.924257</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>0.042601</td>
-      <td>0.966858</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>0.008632</td>
-      <td>0.975490</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>0.003853</td>
-      <td>0.979343</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td>0.003565</td>
-      <td>0.982908</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>0.003465</td>
-      <td>0.986373</td>
-    </tr>
-    <tr>
-      <th>9</th>
-      <td>0.002064</td>
-      <td>0.988437</td>
-    </tr>
-  </tbody>
-</table>
+I arbitrarily use 70% variance explained as a cutoff for selecting principal components. The top 26 principal components explain around 71% of the variance in the data, so I use those components (because there are 26, I'm not presenting results here). There were many variables that contributed to those components (see `PCA_contributors.html` once you run the project) and most of them are 30- and 100-day versions of the same base variable. Because these pairs are obviously likely to be highly correlated and there's almost no difference in performance between 30- and 100-day variables, I select only the 30-day versions for inclusion in the PCA models.
 
-I arbitrarily use 90% variance explained as a cutoff for selecting principal components. The top four principal components explain around 92% of the variance in the data, so I use those components. There are very few variables that contribute to those components (see `PCA_contributors.html`) and most of them are 30- and 100-day versions of the same base variable. Because these pairs are obviously likely to be highly correlated, I select only one for inclusion in the PCA models (e.g., both `diff_start_tot_pitches_30` and `diff_start_tot_pitches_100` contribute to the first component, so I select only one - results aren't sensitive to which versions of the variables are selected).
+With those variables, I remove one of pairs that are correlated (> .5 in absolute terms) and remove variables that are not statistically significant in a logistic regression at the 5% threshold. Because there are so few categorical features in the data and because essentially none of them contributed to the non-PCA models, I only included the continuous variables selected by PCA in these models. I created a few combined variables by summing for a handful that had clear joint relationships in joint difference with mean of response plots. The final variables are listed below:
 
-Only three variables (`diff_start_tot_pitches_30`, `diff_pen_tot_pitches_100`, and `temperature`) contribute significantly to the top four principal components. `wind` somewhat (but pretty minimally) contributes to the fourth component, so I add it in for good measure. Because there are so few categorical features in the data and because essentially none of them contributed to the non-PCA models, I only included the continuous variables selected by PCA in these models.
+* `diff_errors_30`
+* `diff_bat_steals_30`
+* `diff_bat_hr_per_pa_30`
+* `diff_bat_sac_bunt_30`
+* `diff_bat_sac_fly_30`
+* `diff_start_hits_30`
+* `diff_start_groundouts_30`
+* `diff_start_flyouts_30`
+* `diff_start_lineouts_30`
+* `diff_def_dp_30`
+* `diff_bat_k_30`
+* `diff_start_k_30`
+* `bat_steals_x_bat_k` (`diff_bat_steals_30` + `diff_bat_k_30`)
+* `bat_sac_bunt_x_bat_sac_fly` (`diff_bat_sac_bunt_30` + `diff_bat_sac_fly_30`)
+* `start_k_x_start_groundouts` (`diff_start_k_30` + `diff_start_groundouts_30`)
 
-Perhaps unsurprisingly given the number and types of variables, the models using the PCA-selected variables are pretty terrible. 
+Overall the models performed ok. The random forest model only performed slightly better than the model including all features. XGBoost performed slightly better, using the same tuned parameters as detailed in the next section:
 
 <table border="1" class="dataframe">
   <thead>
@@ -107,63 +59,70 @@ Perhaps unsurprisingly given the number and types of variables, the models using
   <tbody>
     <tr>
       <th>Decision Trees</th>
-      <td>0.500250</td>
-      <td>0.499070</td>
-      <td>0.499750</td>
-      <td>0.499287</td>
+      <td>0.396853</td>
+      <td>0.602537</td>
+      <td>0.603147</td>
+      <td>0.602442</td>
     </tr>
     <tr>
       <th>Gaussian Naive Bayes</th>
-      <td>0.484266</td>
-      <td>0.493737</td>
-      <td>0.515734</td>
-      <td>0.410940</td>
+      <td>0.300699</td>
+      <td>0.700014</td>
+      <td>0.699301</td>
+      <td>0.697893</td>
     </tr>
     <tr>
       <th>KNN</th>
-      <td>0.497752</td>
-      <td>0.500429</td>
-      <td>0.502248</td>
-      <td>0.500445</td>
+      <td>0.331169</td>
+      <td>0.668759</td>
+      <td>0.668831</td>
+      <td>0.667747</td>
     </tr>
     <tr>
       <th>LDA</th>
-      <td>0.478022</td>
-      <td>0.520347</td>
-      <td>0.521978</td>
-      <td>0.369776</td>
+      <td>0.292957</td>
+      <td>0.707854</td>
+      <td>0.707043</td>
+      <td>0.705682</td>
     </tr>
     <tr>
       <th>Logistic</th>
-      <td>0.478521</td>
-      <td>0.511331</td>
-      <td>0.521479</td>
-      <td>0.367439</td>
+      <td>0.292458</td>
+      <td>0.708246</td>
+      <td>0.707542</td>
+      <td>0.706267</td>
     </tr>
     <tr>
       <th>Random Forest</th>
-      <td>0.486763</td>
-      <td>0.510151</td>
-      <td>0.513237</td>
-      <td>0.508509</td>
+      <td>0.291958</td>
+      <td>0.708473</td>
+      <td>0.708042</td>
+      <td>0.706985</td>
     </tr>
     <tr>
       <th>SVM</th>
-      <td>0.478272</td>
-      <td>0.750529</td>
-      <td>0.521728</td>
-      <td>0.358026</td>
+      <td>0.293706</td>
+      <td>0.708936</td>
+      <td>0.706294</td>
+      <td>0.703778</td>
+    </tr>
+    <tr>
+      <th>XGBoost</th>
+      <td>0.281968</td>
+      <td>0.718097</td>
+      <td>0.718032</td>
+      <td>0.717405</td>
     </tr>
   </tbody>
 </table>
 
-Also not surprisingly, the ROC curves are pretty bad, too.
+The ROC curves also generally looked ok:
 
-<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/svm_pca_roc.png" target="_blank"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_pca_roc.png" width=600></img></a>
+<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/pca_rf_roc.png" target="_blank"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/pca_rf_roc.png" width=600></img></a>
 
 ## Simple test/train split with hand-picked variables
 
-In the hackiest result of the entire project, I found that running a simple linear regression (and logit) of all features did the best job of picking variables for the final model to start with. Turns out Gauss was a pretty smart guy. In what I would call a Not Very Reproducible Process, I simply picked the variables that had significant p-values (for alpha = 0.05) and then selectively added other features that ranked highly in difference with mean of response based on how they contributed to the linear model's MSE and the ML models' accuracy scores while keeping an eye out for strong correlations between features. Interestingly, very few of the creative features made the cut. Most of the final features that performed relatively well are sabermetric statistics or game averages.
+In the hackiest result of the entire project, I found that running a simple linear regression (and logit) of all features did the best job of picking variables for the final model to start with. Turns out Gauss was a pretty smart guy. In what I would call a Not Very Reproducible Process, I simply picked the variables that had significant p-values (for alpha = 0.05) and then selectively added other features that ranked highly in difference with mean of response based on how they contributed to the linear model's MSE and the ML models' accuracy scores while keeping an eye out for strong correlations between features. Interestingly, very few of the creative features made the cut. Most of the final features that performed relatively well are sabermetric statistics or game averages. I picked these variables entirely independently of PCA.
 
 Not many of the features had joint relationships as evidenced by the brute-force difference with mean of response (DMR) plots, and many of them that did were already individually ranked highly in terms of DMR. I ended up combining only six features into three variables, since performance diminished quickly going down the list of feature pairs ranked by joint DMR.
 
