@@ -12,7 +12,7 @@ I run the same models in three different groups based on variable selection and 
 2. A group with a simple train/test split with hand-picked variables
 3. A group 5-split time series train/test split with hand-picked variables.
 
-For each group I use a [random forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) model, a basic [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) model, [SVM](https://scikit-learn.org/stable/modules/svm.html), [k-nearest neighbors](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html) with 3 neighbors, [decision tree classification](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html), and [linear discriminant analysis](https://scikit-learn.org/stable/modules/generated/sklearn.discriminant_analysis.LinearDiscriminantAnalysis.html). 
+For each group I use a [random forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) model, a basic [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) model, [SVM](https://scikit-learn.org/stable/modules/svm.html), [k-nearest neighbors](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html) with 3 neighbors, [decision tree classification](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html), and [linear discriminant analysis](https://scikit-learn.org/stable/modules/generated/sklearn.discriminant_analysis.LinearDiscriminantAnalysis.html), and [Gaussian Naive Bayes](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.GaussianNB.html). 
 
 I also used [XGBoost](https://xgboost.ai/) for the second and third groups. Based on the performance of everything else in the first model I decided it wouldn't be worth the time and effort to implement XGBoost and tune it in the first group.
 
@@ -206,7 +206,7 @@ Final features:
 
 [ROC CURVES]
 
-In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in close seconds. K-nearest neighbor and the decision tree classifier were much further behind in the .60s.
+In general, the F1 score tops out around .73. SVM and XGBoost basically tied, with the random forest, linear discriminant analysis, and logistic models coming in close seconds. K-nearest neighbor, the decision tree classifier, and Gaussian Naive Bayes were much further behind in the .60s.
 
 ### XGBoost
 
