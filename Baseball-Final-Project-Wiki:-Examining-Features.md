@@ -4,6 +4,12 @@
 
 I use the `brute_force.py` script to analyze features. This script creates a number of tables and plots that examine correlations between features and the response variable (`home_win`) as well as between pairs of features. The script also performs [principal component analysis](https://en.wikipedia.org/wiki/Principal_component_analysis) in an attempt to aid in feature selection for the final models and provides the [random forest variable importance](https://www.stat.berkeley.edu/~breiman/RandomForests/cc_home.htm#varimp) metrics from an RF model of all features.
 
+## Docker details
+
+Once baseball_py is finished running `boxscore_2.sql` to create the features, it runs `brute_force.py` to produce all of the plots and tables for analysis.
+
+I use [`pymysql`](https://pypi.org/project/PyMySQL/) to connect to the baseball database inside baseball_db and extract the main table for analysis, `baseball_features`. baseball_py outputs all assets to two volumes, `brute_force_plots` and `results/pre-analysis`.
+
 ## `brute_force.py` outputs
 
 The `brute_force.py` script produces several tables describing the relationship between the features and the response, `home_win`, as well as between the features themselves. These tables, in the `pre-analysis` sub-folder of the `results` folder, are described below.
