@@ -24,7 +24,69 @@ In all cases, data are L2 [normalized](https://scikit-learn.org/stable/modules/g
 
 ## Principal component analysis
 
-During the feature engineering process, `brute_force.py` performs a [PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) of continuous variables and outputs results of the top principal components that, cumulatively, explain < .99 of the variation in the training set produced by the 70% simple custom split detailed in the data leakage section as well as the variable composition of those components. The script produces `top_PCA.html`, which reports the top components and their explained variances, as well as `PCA_contributors.html`, which includes a color-coded table of the variable contributions to each component listed in the `top_PCA.html` report.
+During the feature engineering process, `brute_force.py` performs a [PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) of continuous variables and outputs results of the top principal components that, cumulatively, explain < .99 of the variation in the training set produced by the 70% simple custom split detailed in the data leakage section as well as the variable composition of those components. The script produces `top_PCA.html`, which reports the top components and their explained variances, as well as `PCA_contributors.html`, which includes a color-coded table of the variable contributions to each component listed in the `top_PCA.html` report, recreated here:
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Var of Prin. Comp.</th>
+      <th>Cum. Sum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.520046</td>
+      <td>0.520046</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.269784</td>
+      <td>0.789830</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.072323</td>
+      <td>0.862153</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0.062104</td>
+      <td>0.924257</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0.042601</td>
+      <td>0.966858</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>0.008632</td>
+      <td>0.975490</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>0.003853</td>
+      <td>0.979343</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>0.003565</td>
+      <td>0.982908</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>0.003465</td>
+      <td>0.986373</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>0.002064</td>
+      <td>0.988437</td>
+    </tr>
+  </tbody>
+</table>
 
 I arbitrarily use 90% variance explained as a cutoff for selecting principal components. The top four principal components explain around 92% of the variance in the data, so I use those components. There are very few variables that contribute to those components (see `PCA_contributors.html`) and most of them are 30- and 100-day versions of the same base variable. Because these pairs are highly correlated, I select only one for inclusion in the PCA models (e.g., both `diff_start_tot_pitches_30` and `diff_start_tot_pitches_100` contribute to the first component, so I select only one - results aren't sensitive to which versions of the variables are selected).
 
