@@ -21,7 +21,7 @@ The Python container then runs the main Python scripts that analyze the features
 
 [OREILLY]
 
-### Directories
+### Generated Subdirectories
 
 In the `baseball` directory, three folders will be created:
 * `db` houses the baseball database and is a volume of `/var/lib/sql` in the baseball_db container.
