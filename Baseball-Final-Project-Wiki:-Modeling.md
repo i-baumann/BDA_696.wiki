@@ -241,7 +241,7 @@ ROC curves for the top-performing models aren't too bad. The SVM and XGBoost cur
 
 Without any tuning, XGBoost performed as well as the random forest model. I spent a day tuning it and was able to get it just on par with SVM. While I only spent a day tuning - so I'm sure XGBoost could be tuned to do a bit better - it really seemed to be topping out around .73.
 
-To tune, I used [randomized searching](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html) to get the final parameters for the XGBoost model. This was a highly me-tinkering-with-things-and-praying-I-wasn't-finding-local-max's process, so I simply passed the final parameters to the model and commented out the randomized grid searching lines in the final script since there's no further need to run it locally. Generally, though, I started with a relatively wide net for the parameters and manually narrowed down over successive runs.
+To tune, I used [randomized searching](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html) to get the final parameters for the XGBoost model. This was a highly me-tinkering-with-things-and-praying-I-wasn't-finding-local-max's process, so for the final code I simply passed the final parameters to the model and commented out the randomized grid searching lines in the final script since there's no further need to run it locally. Generally, though, I started with a relatively wide net for the parameters and manually narrowed down over successive runs.
 
 For at least this project, it doesn't seem worth it to go through the effort of using XGBoost and tuning since SVM did just as well.
 
