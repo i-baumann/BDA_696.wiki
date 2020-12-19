@@ -19,7 +19,7 @@ The Python container installs all required libraries in `requirements.txt` and t
 
 The Python container then runs the main Python scripts that analyze the features and create the final model. All one should need to do to replicate the project is clone the repo, navigate to the`baseball` directory, and then use `docker-compose up -d`. Runtime for me is about 50 minutes. And, as always:
 
-[OREILLY]
+<img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/oreilly.png" width=300>
 
 ### Generated Subdirectories
 
