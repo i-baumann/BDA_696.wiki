@@ -152,7 +152,7 @@ For at least this project, it doesn't seem worth it to go through the effort of 
 
 ## Time series train/test split with hand-picked variables
 
-In this group, I use the same features but split the data using [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with five splits.
+In this group, I use the same features but split the data using [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) with five splits. For context, the 2008 season starts at observation 2,450, the 2009 season at observation 4,905, the 2010 season at 7,361, the 2011 season at 9,803, and the 2012 season at 12,259.
 
 [SPLITS FIGURE]
 
