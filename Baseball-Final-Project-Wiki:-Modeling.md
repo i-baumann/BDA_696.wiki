@@ -44,25 +44,18 @@ Perhaps unsurprisingly given the number and types of variables, the models using
   </thead>
   <tbody>
     <tr>
-      <th>Random Forest</th>
-      <td>0.486763</td>
-      <td>0.510151</td>
-      <td>0.513237</td>
-      <td>0.508509</td>
+      <th>Decision Trees</th>
+      <td>0.500250</td>
+      <td>0.499070</td>
+      <td>0.499750</td>
+      <td>0.499287</td>
     </tr>
     <tr>
-      <th>Logistic</th>
-      <td>0.478521</td>
-      <td>0.511331</td>
-      <td>0.521479</td>
-      <td>0.367439</td>
-    </tr>
-    <tr>
-      <th>SVM</th>
-      <td>0.478272</td>
-      <td>0.750529</td>
-      <td>0.521728</td>
-      <td>0.358026</td>
+      <th>Gaussian Naive Bayes</th>
+      <td>0.484266</td>
+      <td>0.493737</td>
+      <td>0.515734</td>
+      <td>0.410940</td>
     </tr>
     <tr>
       <th>KNN</th>
@@ -72,13 +65,6 @@ Perhaps unsurprisingly given the number and types of variables, the models using
       <td>0.500445</td>
     </tr>
     <tr>
-      <th>Decision Trees</th>
-      <td>0.500250</td>
-      <td>0.499070</td>
-      <td>0.499750</td>
-      <td>0.499287</td>
-    </tr>
-    <tr>
       <th>LDA</th>
       <td>0.478022</td>
       <td>0.520347</td>
@@ -86,11 +72,25 @@ Perhaps unsurprisingly given the number and types of variables, the models using
       <td>0.369776</td>
     </tr>
     <tr>
-      <th>Gaussian Naive Bayes</th>
-      <td>0.484266</td>
-      <td>0.493737</td>
-      <td>0.515734</td>
-      <td>0.410940</td>
+      <th>Logistic</th>
+      <td>0.478521</td>
+      <td>0.511331</td>
+      <td>0.521479</td>
+      <td>0.367439</td>
+    </tr>
+    <tr>
+      <th>Random Forest</th>
+      <td>0.486763</td>
+      <td>0.510151</td>
+      <td>0.513237</td>
+      <td>0.508509</td>
+    </tr>
+    <tr>
+      <th>SVM</th>
+      <td>0.478272</td>
+      <td>0.750529</td>
+      <td>0.521728</td>
+      <td>0.358026</td>
     </tr>
   </tbody>
 </table>
@@ -134,7 +134,75 @@ Final features:
 
 ### General results
 
-[RESULTS TABLE]
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Brier Score</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Decision Trees</th>
+      <td>0.370130</td>
+      <td>0.629543</td>
+      <td>0.629870</td>
+      <td>0.629600</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes</th>
+      <td>0.309690</td>
+      <td>0.690076</td>
+      <td>0.690310</td>
+      <td>0.689993</td>
+    </tr>
+    <tr>
+      <th>KNN</th>
+      <td>0.323427</td>
+      <td>0.676428</td>
+      <td>0.676573</td>
+      <td>0.675750</td>
+    </tr>
+    <tr>
+      <th>LDA</th>
+      <td>0.276973</td>
+      <td>0.723241</td>
+      <td>0.723027</td>
+      <td>0.722307</td>
+    </tr>
+    <tr>
+      <th>Logistic</th>
+      <td>0.273227</td>
+      <td>0.726952</td>
+      <td>0.726773</td>
+      <td>0.726115</td>
+    </tr>
+    <tr>
+      <th>Random Forest</th>
+      <td>0.282468</td>
+      <td>0.717924</td>
+      <td>0.717532</td>
+      <td>0.716616</td>
+    </tr>
+    <tr>
+      <th>SVM</th>
+      <td>0.269481</td>
+      <td>0.730647</td>
+      <td>0.730519</td>
+      <td>0.729934</td>
+    </tr>
+    <tr>
+      <th>XGBoost</th>
+      <td>0.268731</td>
+      <td>0.731576</td>
+      <td>0.731269</td>
+      <td>0.730547</td>
+    </tr>
+  </tbody>
+</table>
 
 [ROC CURVES]
 
@@ -156,7 +224,299 @@ In this group, I use the same features but split the data using [TimeSeriesSplit
 
 [SPLITS FIGURE]
 
-[RESULTS TABLE]
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Brier Score</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Decision Trees Split 1</th>
+      <td>0.381295</td>
+      <td>0.620515</td>
+      <td>0.618705</td>
+      <td>0.619323</td>
+    </tr>
+    <tr>
+      <th>Decision Trees Split 2</th>
+      <td>0.364209</td>
+      <td>0.635337</td>
+      <td>0.635791</td>
+      <td>0.635539</td>
+    </tr>
+    <tr>
+      <th>Decision Trees Split 3</th>
+      <td>0.384442</td>
+      <td>0.615817</td>
+      <td>0.615558</td>
+      <td>0.615681</td>
+    </tr>
+    <tr>
+      <th>Decision Trees Split 4</th>
+      <td>0.362410</td>
+      <td>0.638397</td>
+      <td>0.637590</td>
+      <td>0.637845</td>
+    </tr>
+    <tr>
+      <th>Decision Trees Split 5</th>
+      <td>0.353417</td>
+      <td>0.646442</td>
+      <td>0.646583</td>
+      <td>0.646487</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes Split 1</th>
+      <td>0.326888</td>
+      <td>0.673140</td>
+      <td>0.673112</td>
+      <td>0.673126</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes Split 2</th>
+      <td>0.319694</td>
+      <td>0.681443</td>
+      <td>0.680306</td>
+      <td>0.680725</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes Split 3</th>
+      <td>0.317446</td>
+      <td>0.681543</td>
+      <td>0.682554</td>
+      <td>0.681804</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes Split 4</th>
+      <td>0.303507</td>
+      <td>0.696581</td>
+      <td>0.696493</td>
+      <td>0.696533</td>
+    </tr>
+    <tr>
+      <th>Gaussian Naive Bayes Split 5</th>
+      <td>0.310252</td>
+      <td>0.689718</td>
+      <td>0.689748</td>
+      <td>0.689160</td>
+    </tr>
+    <tr>
+      <th>KNN Split 1</th>
+      <td>0.350270</td>
+      <td>0.648590</td>
+      <td>0.649730</td>
+      <td>0.648894</td>
+    </tr>
+    <tr>
+      <th>KNN Split 2</th>
+      <td>0.358813</td>
+      <td>0.641121</td>
+      <td>0.641187</td>
+      <td>0.641153</td>
+    </tr>
+    <tr>
+      <th>KNN Split 3</th>
+      <td>0.349820</td>
+      <td>0.649451</td>
+      <td>0.650180</td>
+      <td>0.649739</td>
+    </tr>
+    <tr>
+      <th>KNN Split 4</th>
+      <td>0.327338</td>
+      <td>0.672264</td>
+      <td>0.672662</td>
+      <td>0.672356</td>
+    </tr>
+    <tr>
+      <th>KNN Split 5</th>
+      <td>0.356115</td>
+      <td>0.643617</td>
+      <td>0.643885</td>
+      <td>0.643147</td>
+    </tr>
+    <tr>
+      <th>LDA Split 1</th>
+      <td>0.281475</td>
+      <td>0.717677</td>
+      <td>0.718525</td>
+      <td>0.717206</td>
+    </tr>
+    <tr>
+      <th>LDA Split 2</th>
+      <td>0.280576</td>
+      <td>0.719011</td>
+      <td>0.719424</td>
+      <td>0.719170</td>
+    </tr>
+    <tr>
+      <th>LDA Split 3</th>
+      <td>0.286871</td>
+      <td>0.712174</td>
+      <td>0.713129</td>
+      <td>0.712259</td>
+    </tr>
+    <tr>
+      <th>LDA Split 4</th>
+      <td>0.273831</td>
+      <td>0.725918</td>
+      <td>0.726169</td>
+      <td>0.725966</td>
+    </tr>
+    <tr>
+      <th>LDA Split 5</th>
+      <td>0.266637</td>
+      <td>0.734185</td>
+      <td>0.733363</td>
+      <td>0.732480</td>
+    </tr>
+    <tr>
+      <th>Logistic Split 1</th>
+      <td>0.284622</td>
+      <td>0.714488</td>
+      <td>0.715378</td>
+      <td>0.714277</td>
+    </tr>
+    <tr>
+      <th>Logistic Split 2</th>
+      <td>0.279227</td>
+      <td>0.720305</td>
+      <td>0.720773</td>
+      <td>0.720474</td>
+    </tr>
+    <tr>
+      <th>Logistic Split 3</th>
+      <td>0.284622</td>
+      <td>0.714361</td>
+      <td>0.715378</td>
+      <td>0.714289</td>
+    </tr>
+    <tr>
+      <th>Logistic Split 4</th>
+      <td>0.273381</td>
+      <td>0.726350</td>
+      <td>0.726619</td>
+      <td>0.726385</td>
+    </tr>
+    <tr>
+      <th>Logistic Split 5</th>
+      <td>0.266637</td>
+      <td>0.734185</td>
+      <td>0.733363</td>
+      <td>0.732480</td>
+    </tr>
+    <tr>
+      <th>Random Forest Split 1</th>
+      <td>0.290018</td>
+      <td>0.709190</td>
+      <td>0.709982</td>
+      <td>0.707977</td>
+    </tr>
+    <tr>
+      <th>Random Forest Split 2</th>
+      <td>0.286871</td>
+      <td>0.712514</td>
+      <td>0.713129</td>
+      <td>0.712708</td>
+    </tr>
+    <tr>
+      <th>Random Forest Split 3</th>
+      <td>0.290468</td>
+      <td>0.708411</td>
+      <td>0.709532</td>
+      <td>0.708177</td>
+    </tr>
+    <tr>
+      <th>Random Forest Split 4</th>
+      <td>0.271133</td>
+      <td>0.728615</td>
+      <td>0.728867</td>
+      <td>0.728259</td>
+    </tr>
+    <tr>
+      <th>Random Forest Split 5</th>
+      <td>0.277878</td>
+      <td>0.722540</td>
+      <td>0.722122</td>
+      <td>0.721390</td>
+    </tr>
+    <tr>
+      <th>SVM Split 1</th>
+      <td>0.289119</td>
+      <td>0.710204</td>
+      <td>0.710881</td>
+      <td>0.710365</td>
+    </tr>
+    <tr>
+      <th>SVM Split 2</th>
+      <td>0.289119</td>
+      <td>0.710701</td>
+      <td>0.710881</td>
+      <td>0.710784</td>
+    </tr>
+    <tr>
+      <th>SVM Split 3</th>
+      <td>0.276978</td>
+      <td>0.722154</td>
+      <td>0.723022</td>
+      <td>0.722219</td>
+    </tr>
+    <tr>
+      <th>SVM Split 4</th>
+      <td>0.263040</td>
+      <td>0.736687</td>
+      <td>0.736960</td>
+      <td>0.736640</td>
+    </tr>
+    <tr>
+      <th>SVM Split 5</th>
+      <td>0.268435</td>
+      <td>0.732123</td>
+      <td>0.731565</td>
+      <td>0.730817</td>
+    </tr>
+    <tr>
+      <th>XGBoost Split 1</th>
+      <td>0.283723</td>
+      <td>0.715465</td>
+      <td>0.716277</td>
+      <td>0.714654</td>
+    </tr>
+    <tr>
+      <th>XGBoost Split 2</th>
+      <td>0.272482</td>
+      <td>0.727158</td>
+      <td>0.727518</td>
+      <td>0.727300</td>
+    </tr>
+    <tr>
+      <th>XGBoost Split 3</th>
+      <td>0.279227</td>
+      <td>0.719793</td>
+      <td>0.720773</td>
+      <td>0.719622</td>
+    </tr>
+    <tr>
+      <th>XGBoost Split 4</th>
+      <td>0.267986</td>
+      <td>0.731733</td>
+      <td>0.732014</td>
+      <td>0.731721</td>
+    </tr>
+    <tr>
+      <th>XGBoost Split 5</th>
+      <td>0.272482</td>
+      <td>0.727790</td>
+      <td>0.727518</td>
+      <td>0.726929</td>
+    </tr>
+  </tbody>
+</table>
 
 [ROC CURVES]
 
