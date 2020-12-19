@@ -17,9 +17,11 @@ The entire project is wrapped into two Docker containers, one for SQL and one fo
 
 The Python container installs all required libraries in `requirements.txt` and then `curl`s the data. Once the SQL container is spun up, it creates the baseball database and loads it in, then passes the main SQL script, `boxscore_2.sql`, to the SQL container. This script cleans the data and creates all the features, putting them all into one final table.
 
-The Python container then runs the main Python scripts that analyze the features and create the final model. All one should need to do to replicate the project is clone the repo, navigate to the`baseball` directory, and then use `docker-compose up -d`. Runtime for me is about 50 minutes. And, as always:
+The Python container then runs the main Python scripts that analyze the features and create the final model. All one should need to do to replicate the project is clone the repo, navigate to the`baseball` directory, and then use `docker-compose up -d`. Runtime for me is about 50 minutes after the containers are built. And, as always:
 
 <img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/oreilly.png" width=300>
+
+All of this was built on a Linux box, so you may have version/dependency problems on MacOS (especially if you're on a new Macbook before they figure out everything with M1) or Windows.
 
 ### Generated Subdirectories
 
