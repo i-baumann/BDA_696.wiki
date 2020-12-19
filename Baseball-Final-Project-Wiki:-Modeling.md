@@ -159,7 +159,7 @@ Perhaps unsurprisingly given the number and types of variables, the models using
 
 Also not surprisingly, the ROC curves are pretty bad, too.
 
-<img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_pca_roc.png" width=600></img>
+<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/svm_pca_roc.png"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_pca_roc.png" width=600></img></a>
 
 ## Simple test/train split with hand-picked variables
 
@@ -274,9 +274,9 @@ In general, the F1 score tops out around .73. SVM and XGBoost basically tied, wi
 
 ROC curves for the top-performing models aren't too bad. The SVM and XGBoost curves, not surprisingly, look pretty similar and are a big improvement over the PCA models:
 
-<img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_non-pca_roc.png" width=600></img>
+<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/svm_non-pca_roc.png"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_non-pca_roc.png" width=600></img></a>
 
-<img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/xgb_non-pca_roc.png" width=600></img>
+<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/xgb_non-pca_roc.png"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/xgb_non-pca_roc.png" width=600></img></a>
 
 ### XGBoost
 
@@ -596,13 +596,13 @@ As mentioned before, results for models in this group are similar to the last gr
 
 For this group, I plot ROC curves for each model across splits. As before, SVM and XGBoost look decent:
 
-<img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_time_roc.png" width=600></img>
+<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/svm_time_roc.png"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/svm_time_roc.png" width=600></img></a>
 
-<img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/xgb_time_roc.png" width=600></img>
+<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/xgb_time_roc.png"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/xgb_time_roc.png" width=600></img></a>
 
 Even the curves for the lower-performing models, like Gaussian Naive Bayes, don't look superficially awful:
 
-<img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/gnb_time_roc.png" width=600></img>
+<a href="https://raw.githubusercontent.com/my-cabbages/BDA_696/baseball/baseball/wiki_assets/gnb_time_roc.png"><img src="https://github.com/my-cabbages/BDA_696/blob/baseball/baseball/wiki_assets/gnb_time_roc.png" width=600></img></a>
 
 ## What I Didn't Do/Would Like To Do
 
