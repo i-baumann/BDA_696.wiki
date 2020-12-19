@@ -24,7 +24,7 @@ The Python container then runs the main Python scripts that analyze the features
 ### Generated Subdirectories
 
 In the `baseball` directory, three folders will be created:
-* `db` houses the baseball database and is a persistent volume of `/var/lib/sql` in the baseball_db container.
+* `db` houses the baseball database and is a persistent volume of `/var/lib/mysql` in the baseball_db container.
 * `brute_force_plots` houses all of the plots referenced by tables created during feature examination
 * `results` houses tables, plots, and figures for the final analyses as well as some pre-analyses:
     * `pre-analysis` contains the main tables from the feature examination process
