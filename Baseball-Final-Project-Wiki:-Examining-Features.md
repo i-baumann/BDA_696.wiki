@@ -67,3 +67,5 @@ As I mention before, the starting pitcher statistics seem to be very important. 
 I was especially surprised that there seems to be almost no difference whatsoever in likely performance between 30- and 100-day rolling averages of the same features. Given that baseball can be quite volatile from week to week, I thought that 30-day statistics might perform better. However, the `resp_x_pred.html` and `results_brute_force.html` tables are full of consecutive 30- and 100-day features by DMR ranking.
 
 Also as I mentioned before, essentially none of the "creative" features performed particularly well. Given [Pythagorean expectation](https://en.wikipedia.org/wiki/Pythagorean_expectation)'s supposed predictive prowess I especially thought this variable would stand out in the feature analysis. Even the cleanup hitter statistics didn't really make noise. Most of the high-performing features were simple rolling averages of basic baseball statistics (strikeouts, hits, etc.) or fairly low-level sabermetrics stats (K/walk ratio, home runs per at-bat, etc.)
+
+### Next: [modeling](https://github.com/my-cabbages/BDA_696/wiki/Baseball-Final-Project-Wiki:-Modeling)
